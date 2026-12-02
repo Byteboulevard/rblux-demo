@@ -1,6 +1,6 @@
 # RBLUX — Roblox classic-clothing studio prototype
 
-A mobile-first, local-first 2D editor for Roblox classic shirt/pants atlases, with an experimental **panel-mapped block-avatar preview**. The repo is private. The included user-supplied FBX files remain available as garment-free reference models; their UVs are not used for clothing.
+A mobile-first, local-first 2D editor for Roblox classic shirt/pants atlases, with an experimental **panel-mapped block-avatar preview**. This is a public demo copy; the original working repository remains private. The included user-supplied FBX files remain available as garment-free reference models; their UVs are not used for clothing.
 
 ## Run locally
 
