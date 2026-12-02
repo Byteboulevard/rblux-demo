@@ -56,11 +56,11 @@ renderer.domElement.addEventListener('pointerup',()=>drag=false);renderer.domEle
 renderer.domElement.addEventListener('wheel',e=>{e.preventDefault();zoom=Math.max(.75,Math.min(1.4,zoom+(e.deltaY>0?-.08:.08)));camera.position.z=6.6/zoom},{passive:false});
 function resize(){const r=host.getBoundingClientRect();if(!r.width||!r.height)return;renderer.setSize(r.width,r.height,false);camera.aspect=r.width/r.height;camera.updateProjectionMatrix();}
 resize();
-function mode(m){const mapped=m==='mapped';host.classList.toggle('hidden',!mapped);$('#viewer').classList.toggle('hidden',mapped);$('#fitPreviewBtn').classList.toggle('selected',mapped);$('#fbxPreviewBtn').classList.toggle('selected',!mapped);$('#previewHeading').textContent=mapped?'Avatar por paneles (aprox.)':'Rig base, sin prenda';$('#previewLiveLabel').textContent=mapped?'ATLAS POR CARAS':'FBX BASE';}
+function mode(m){const mapped=m==='mapped';host.classList.toggle('hidden',!mapped);$('#viewer')?.classList.toggle('hidden',mapped);$('#fitPreviewBtn')?.classList.toggle('selected',mapped);$('#fbxPreviewBtn')?.classList.toggle('selected',!mapped);if($('#previewHeading'))$('#previewHeading').textContent=mapped?'Avatar por paneles (aprox.)':'Rig base, sin prenda';if($('#previewLiveLabel'))$('#previewLiveLabel').textContent=mapped?'ATLAS POR CARAS':'FBX BASE';}
 window.updateMappedTexture=redraw;
-$('#fitPreviewBtn').addEventListener('click',()=>mode('mapped'));$('#fbxPreviewBtn').addEventListener('click',()=>mode('fbx'));
+$('#fitPreviewBtn')?.addEventListener('click',()=>mode('mapped'));$('#fbxPreviewBtn')?.addEventListener('click',()=>mode('fbx'));
 $$('.type-tab').forEach(b=>b.addEventListener('click',()=>setTimeout(redraw,0)));
-$('#resetView').addEventListener('click',()=>{rot=0;zoom=1;camera.position.set(0,.18,6.6);camera.lookAt(0,0,0)});
-$('#rigSelect').addEventListener('change',()=>{const r15=$('#rigSelect').value.includes('R15');avatar.scale.set(r15?.98:1,r15?1.04:1,r15?.98:1)});
+$('#resetView')?.addEventListener('click',()=>{rot=0;zoom=1;camera.position.set(0,.18,6.6);camera.lookAt(0,0,0)});
+$('#rigSelect')?.addEventListener('change',()=>{const r15=$('#rigSelect').value.includes('R15');avatar.scale.set(r15?.98:1,r15?1.04:1,r15?.98:1)});
 new ResizeObserver(resize).observe(host);window.addEventListener('resize',resize);mode('mapped');redraw();
 renderer.setAnimationLoop(()=>{avatar.rotation.y+=(rot-avatar.rotation.y)*.09;renderer.render(scene,camera)});

@@ -1,6 +1,6 @@
-# RBLUX — Roblox classic-clothing studio prototype
+# RBLUX — editor de arte para ropa clásica de Roblox
 
-A mobile-first, local-first 2D editor for Roblox classic shirt/pants atlases, with an experimental **panel-mapped block-avatar preview**. This is a public demo copy; the original working repository remains private. The included user-supplied FBX files remain available as garment-free reference models; their UVs are not used for clothing.
+RBLUX is a mobile-responsive, browser-based art editor prototype for Roblox classic clothing. It includes a large transparent 585×559 atlas canvas, raster tools, multiple editable layers, image import, move/scale/rotate, crop, layer opacity/visibility/reorder, undo/redo, local save and PNG/project export. The UV guide is optional and hidden by default. This public demo stores work only in the current browser; it has no account, cloud sync, payments or server-backed quota.
 
 ## Run locally
 
